@@ -7,6 +7,7 @@ SQL-first registry for tracking scholar accommodation requests, approvals, and f
 - Follow-up task tracking with overdue and SLA risk views.
 - Communication log for outbound/inbound touchpoints.
 - Tags for grouping requests across programs and needs.
+- Decision latency, pipeline mix, and accommodation timeline views.
 - Production seed data to make dashboards immediately useful.
 
 ## Tech

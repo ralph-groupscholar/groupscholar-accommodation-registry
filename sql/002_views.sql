@@ -64,3 +64,41 @@ from accommodation_requests r
 left join communication_log c on c.request_id = r.id
 left join follow_up_tasks t on t.request_id = r.id
 group by r.id;
+
+create or replace view decision_latency as
+select
+  r.id,
+  r.scholar_id,
+  r.scholar_name,
+  r.program,
+  r.request_type,
+  r.status,
+  r.priority,
+  r.submitted_at,
+  r.decision_at,
+  date_part('day', r.decision_at - r.submitted_at)::int as decision_days,
+  r.decision_notes
+from accommodation_requests r
+where r.decision_at is not null;
+
+create or replace view status_pipeline_summary as
+select
+  r.status,
+  r.priority,
+  count(*) as request_count
+from accommodation_requests r
+group by r.status, r.priority;
+
+create or replace view accommodation_timeline as
+select
+  a.id,
+  a.request_id,
+  r.scholar_name,
+  r.program,
+  a.accommodation_type,
+  a.status,
+  a.start_date,
+  a.end_date,
+  (coalesce(a.end_date, current_date) - a.start_date) as active_days
+from accommodations a
+join accommodation_requests r on r.id = a.request_id;
